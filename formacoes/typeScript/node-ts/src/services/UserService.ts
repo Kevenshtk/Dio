@@ -1,3 +1,7 @@
+export interface User {
+  name: string;
+}
+
 const db = [
   {
     name: "keven",
@@ -8,16 +12,22 @@ const db = [
 ];
 
 export class UserService {
+  db: User[];
+
+  constructor(database = db) {
+    this.db = database;
+  }
+
   createUser = (name: string) => {
     const user = {
       name,
     };
 
-    db.push(user);
-    console.log(db);
+    this.db.push(user);
+    console.log("DB atualizado", this.db);
   };
 
   getAllUsers = () => {
-    return db;
+    return this.db;
   };
 }
