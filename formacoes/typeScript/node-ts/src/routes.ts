@@ -8,4 +8,6 @@ router.get("/users", userController.getAllUsers);
 
 router.post("/users", userController.createUser);
 
+router.delete("/users/:email", userController.deleteUser)
+
 export default router;

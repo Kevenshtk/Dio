@@ -15,7 +15,13 @@ export class UserController {
       return res.status(400).json({ message: "Bad request: Nome obrigatório" });
     }
 
-    this.userService.createUser(user);
+    if (!user.email) {
+      return res
+        .status(400)
+        .json({ message: "Bad request: Email obrigatório" });
+    }
+
+    this.userService.createUser(user.name, user.email);
 
     return res.status(201).json({ message: "usuário criado" });
   };
@@ -24,5 +30,19 @@ export class UserController {
     const users = this.userService.getAllUsers();
 
     return res.status(200).json(users);
+  };
+
+  deleteUser = (req: Request, res: Response) => {
+    const email = req.params.email;
+
+    if (!email) {
+      return res
+        .status(400)
+        .json({ message: "Bad request: Informe o email do usuário" });
+    }
+
+    this.userService.deleteUser(email);
+
+    return res.status(200).json({ message: "usuário deletado" });
   };
 }
