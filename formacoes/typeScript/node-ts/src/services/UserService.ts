@@ -1,44 +1,21 @@
-export interface User {
-  name: string;
-  email: string;
-}
-
-const db = [
-  {
-    name: "keven",
-    email: "keven@gmail.com",
-  },
-  {
-    name: "vitor",
-    email: "vitor@gmail.com",
-  },
-];
+import { AppDataSource } from "../database/data-source";
+import { User } from "../entities/User";
+import { UserRepository } from "../repository/UserRepository";
 
 export class UserService {
-  db: User[];
+  private userRepository: UserRepository
 
-  constructor(database = db) {
-    this.db = database;
+  constructor(userRepository = new UserRepository(AppDataSource.manager)) {
+    this.userRepository = userRepository;
   }
 
-  createUser = (name: string, email: string) => {
-    const user = {
-      name,
-      email,
-    };
-
-    this.db.push(user);
-    console.log("DB atualizado", this.db);
+  createUser = async (name: string, email: string, password: string): Promise<User> => {
+    const user = new User(name, email, password);
+    return this.userRepository.createUser(user)
   };
 
-  getAllUsers = () => {
-    return this.db;
+  getUser = () => {
+    
   };
 
-  deleteUser = (email: string | string[]) => {
-    const index = this.db.findIndex((d) => d.email === email);
-
-    this.db.splice(index, 1);
-    console.log("DB atualizado", this.db);
-  };
 }

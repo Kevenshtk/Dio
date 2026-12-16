@@ -4,19 +4,27 @@ import { Request } from "express";
 import { makeMockRequest } from "../__mocks__/mockRequest.mock";
 import { makeMockResponse } from "../__mocks__/mockResponse.mock";
 
-describe("UserController", () => {
-  const mockUserService: Partial<UserService> = {
-    createUser: jest.fn(),
-    getAllUsers: jest.fn(),
-    deleteUser: jest.fn(),
+const mockUserService = {
+  createUser: jest.fn(),
+};
+
+jest.mock("../services/UserService", () => {
+  return {
+    UserService: jest.fn().mockImplementation(() => {
+      return mockUserService;
+    }),
   };
-  const userController = new UserController(mockUserService as UserService);
+});
+
+describe("UserController", () => {
+  const userController = new UserController();
 
   it("deve adicionar um novo usuário", () => {
     const mockRequest = {
       body: {
         name: "teste",
         email: "teste@gmail.com",
+        password: "123",
       },
     } as Request;
 
@@ -33,7 +41,10 @@ describe("UserController", () => {
 
   it("deve retornar uma mensagem de erro caso o usuário não informe o name", () => {
     const mockRequest = {
-      body: {},
+      body: {
+        email: "teste@gmail.com",
+        password: "123",
+      },
     } as Request;
 
     const mockResponse = makeMockResponse();
@@ -65,18 +76,26 @@ describe("UserController", () => {
     });
   });
 
-  it("deve verificar se a função getAllusers está sendo chamada", () => {
-    const mockRequest = {} as Request;
+  it("deve retornar uma mensagem de erro caso o usuário não informe o password", () => {
+    const mockRequest = {
+      body: {
+        name: "teste",
+        email: "teste@gmail.com",
+      },
+    } as Request;
 
     const mockResponse = makeMockResponse();
-    const mockGetAllUsers = jest.spyOn(userController, "getAllUsers");
+    userController.createUser(mockRequest, mockResponse);
 
-    userController.getAllUsers(mockRequest, mockResponse);
-
-    expect(mockGetAllUsers).toHaveBeenCalledTimes(1);
+    expect(mockResponse.state).toEqual({
+      status: 400,
+      json: {
+        message: "Bad request: Senha obrigatório",
+      },
+    });
   });
 
-  it("deve deletar um usuário", () => {
+  /*it("deve deletar um usuário", () => {
     const mockRequest = {
       params: {
         email: "teste@gmail.com",
@@ -108,5 +127,5 @@ describe("UserController", () => {
         message: "Bad request: Informe o email do usuário",
       },
     });
-  });
+  });*/
 });

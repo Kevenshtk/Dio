@@ -21,18 +21,22 @@ export class UserController {
         .json({ message: "Bad request: Email obrigatório" });
     }
 
-    this.userService.createUser(user.name, user.email);
+    if(!user.password){
+      return res
+        .status(400)
+        .json({ message: "Bad request: Senha obrigatório" });
+    }
+
+    this.userService.createUser(user.name, user.email, user.password);
 
     return res.status(201).json({ message: "usuário criado" });
   };
 
-  getAllUsers = (req: Request, res: Response) => {
-    const users = this.userService.getAllUsers();
-
-    return res.status(200).json(users);
+  getUser = (req: Request, res: Response) => {
+    return res.status(200);
   };
 
-  deleteUser = (req: Request, res: Response) => {
+  /*deleteUser = (req: Request, res: Response) => {
     const email = req.params.email;
 
     if (!email) {
@@ -44,5 +48,5 @@ export class UserController {
     this.userService.deleteUser(email);
 
     return res.status(200).json({ message: "usuário deletado" });
-  };
+  };*/
 }

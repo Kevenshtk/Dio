@@ -4,10 +4,10 @@ import { UserController } from "./controllers/UserController";
 const router = Router();
 const userController = new UserController();
 
-router.get("/users", userController.getAllUsers);
+router.get("/user", userController.getUser);
 
-router.post("/users", userController.createUser);
+router.post("/user", userController.createUser);
 
-router.delete("/users/:email", userController.deleteUser)
+//router.delete("/users/:email", userController.deleteUser)
 
 export default router;

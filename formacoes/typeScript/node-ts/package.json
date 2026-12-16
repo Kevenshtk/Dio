@@ -7,13 +7,19 @@
     "start:watch": "tsx watch src/index.ts",
     "dist": "tsup src",
     "start:dist": "npm run dist && node ./dist/index.js",
-    "test": "jest"
+    "test": "jest",
+    "typeorm": "tsx ./node_modules/typeorm/cli.js",
+    "migration:generate": "npm run typeorm -- migration:generate src/database/migrations/UpdateDatabase -d src/database/database.ts",
+    "migration:create": "npm run typeorm -- migration:create src/database/migrations/CreateMigration",
+    "migration:run": "npm run typeorm -- migration:run -d src/database/data-source.ts",
+    "migration:revert": "npm run typeorm -- migration:revert -d src/database/data-source.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
     "jest": "^30.5.2",
@@ -23,6 +29,10 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "reflect-metadata": "^0.2.2",
+    "sqlite3": "^6.0.1",
+    "typeorm": "^1.1.4"
   }
 }

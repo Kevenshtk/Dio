@@ -1,7 +1,16 @@
+import { AppDataSource } from './database/data-source';
 import express, { Request, Response, json } from "express";
 import router from "./routes";
 
 const server = express();
+
+AppDataSource.initialize()
+  .then(() => {
+    console.log('Database connected!');
+  })
+  .catch((error) => {
+    console.error('Database connection error:', error);
+  });
 
 server.use(json());
 server.use(router);
