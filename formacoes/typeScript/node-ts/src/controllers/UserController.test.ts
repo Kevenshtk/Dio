@@ -6,6 +6,7 @@ import { makeMockResponse } from "../__mocks__/mockResponse.mock";
 
 const mockUserService = {
   createUser: jest.fn(),
+  getUser: jest.fn(),
 };
 
 jest.mock("../services/UserService", () => {
@@ -18,6 +19,7 @@ jest.mock("../services/UserService", () => {
 
 describe("UserController", () => {
   const userController = new UserController();
+  const mockResponse = makeMockResponse();
 
   it("deve adicionar um novo usuário", () => {
     const mockRequest = {
@@ -84,7 +86,6 @@ describe("UserController", () => {
       },
     } as Request;
 
-    const mockResponse = makeMockResponse();
     userController.createUser(mockRequest, mockResponse);
 
     expect(mockResponse.state).toEqual({
@@ -93,6 +94,19 @@ describe("UserController", () => {
         message: "Bad request: Senha obrigatório",
       },
     });
+  });
+
+  it("deve retornar o usuário com o userId informado", () => {
+    const mockRequest = makeMockRequest({
+      params: {
+        userId: "0",
+      },
+    }) as Request<{ userId: string }>;
+
+    userController.getUser(mockRequest, mockResponse);
+
+    expect(mockUserService.getUser).toHaveBeenCalledWith("0");
+    expect(mockResponse.state.status).toBe(200);
   });
 
   /*it("deve deletar um usuário", () => {

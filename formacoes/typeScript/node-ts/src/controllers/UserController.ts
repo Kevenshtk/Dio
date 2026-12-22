@@ -21,7 +21,7 @@ export class UserController {
         .json({ message: "Bad request: Email obrigatório" });
     }
 
-    if(!user.password){
+    if (!user.password) {
       return res
         .status(400)
         .json({ message: "Bad request: Senha obrigatório" });
@@ -32,8 +32,15 @@ export class UserController {
     return res.status(201).json({ message: "usuário criado" });
   };
 
-  getUser = (req: Request, res: Response) => {
-    return res.status(200);
+  getUser = async (req: Request<{ userId: string }>, res: Response) => {
+    const { userId } = req.params;
+    const user = await this.userService.getUser(userId);
+
+    return res.status(200).json({
+      userId: user?.id,
+      name: user?.name,
+      email: user?.email,
+    });
   };
 
   /*deleteUser = (req: Request, res: Response) => {
