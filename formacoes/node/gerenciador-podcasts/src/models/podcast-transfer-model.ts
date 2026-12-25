@@ -1,6 +1,6 @@
-import type { Podcast } from "./podcasts-model";
+import type { Podcast, PodcastError } from "./podcasts-model";
 
 export interface PodCastTransferModel {
     statusCode: number;
-    body: Podcast[];
+    body: Podcast[] | PodcastError;
 }

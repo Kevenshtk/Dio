@@ -4,3 +4,7 @@ export interface Podcast {
   videoId: string;
   categories: string[];
 }
+
+export interface PodcastError{
+  message: string;
+}
